@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutoriel Python avec Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism-okaidia.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .author-header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #306998, #FFD43B);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h2 {
+            color: #306998;
+            border-bottom: 2px solid #FFD43B;
+            padding-bottom: 0.5rem;
+            margin: 2rem 0 1rem;
+        }
+        
+        h3 {
+            color: #4B8BBE;
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        .container {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        nav {
+            flex: 1;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        nav ul {
+            list-style: none;
+        }
+        
+        nav li {
+            margin-bottom: 0.5rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #306998;
+            display: block;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: #e9f5ff;
+        }
+        
+        main {
+            flex: 3;
+        }
+        
+        section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        pre {
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+        
+        .exercise {
+            background: #f0f8ff;
+            border-left: 4px solid #4B8BBE;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .exercise h3 {
+            color: #306998;
+            margin-top: 0;
+        }
+        
+        .note {
+            background: #fff9e6;
+            border-left: 4px solid #FFD43B;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .solution {
+            background: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            display: none;
+        }
+        
+        .solution.show {
+            display: block;
+        }
+        
+        .solution-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 10px 0;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .solution-btn:hover {
+            background-color: #45a049;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: white;
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            border-radius: 10px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            nav {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête avec le nom du Dr.A.BLORFAN -->
+    <div class="author-header">
+        Dr.A.BLORFAN
+    </div>
+    
+    <header>
+        <h1>Tutoriel Python</h1>
+        <p>Apprenez le langage de programmation Python étape par étape</p>
+    </header>
+    
+    <div class="container">
+        <nav>
+            <h2>Sommaire</h2>
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#variables">Variables et Types</a></li>
+                <li><a href="#operations">Opérations de base</a></li>
+                <li><a href="#conditions">Structures conditionnelles</a></li>
+                <li><a href="#boucles">Boucles</a></li>
+                <li><a href="#fonctions">Fonctions</a></li>
+                <li><a href="#listes">Listes et Dictionnaires</a></li>
+                <li><a href="#fichiers">Manipulation de fichiers</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <section id="introduction">
+                <h2>Introduction à Python</h2>
+                <p>Python est un langage de programmation interprété, de haut niveau et généraliste. Sa syntaxe claire et sa lisibilité le rendent idéal pour les débutants.</p>
+                
+                <h3>Votre premier programme</h3>
+                <p>En Python, afficher du texte à l'écran se fait avec la fonction <code>print()</code>.</p>
+                
+                <pre><code class="language-python"># Ceci est un commentaire
+print("Bonjour, monde!")</code></pre>
+                
+                <div class="exercise">
+                    <h3>Exercice 1</h3>
+                    <p>Écrivez un programme qui affiche "Je suis en train d'apprendre Python".</p>
+                    <div class="note">
+                        <p><strong>Astuce :</strong> Utilisez la fonction <code>print()</code>.</p>
+                    </div>
+                    <button class="solution-btn" onclick="toggleSolution('solution1')">Afficher la solution</button>
+                    <div id="solution1" class="solution">
+                        <h4>Solution :</h4>
+                        <pre><code class="language-python">print("Je suis en train d'apprendre Python")</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="variables">
+                <h2>Variables et Types de données</h2>
+                <p>En Python, on peut stocker des valeurs dans des variables. Contrairement à d'autres langages, vous n'avez pas besoin de déclarer le type de variable.</p>
+                
+                <h3>Types de données de base</h3>
+                <pre><code class="language-python"># Entier (int)
+age = 25
+
+# Nombre à virgule flottante (float)
+prix = 19.99
+
+# Chaîne de caractères (str)
+nom = "Alice"
+
+# Booléen (bool)
+est_actif = True</code></pre>
+                
+                <div class="exercise">
+                    <h3>Exercice 2</h3>
+                    <p>Créez trois variables :</p>
+                    <ul>
+                        <li>Une variable <code>nom</code> contenant votre prénom</li>
+                        <li>Une variable <code>age</code> contenant votre âge</li>
+                        <li>Une variable <code>taille</code> contenant votre taille en mètres</li>
+                    </ul>
+                    <p>Affichez ces informations avec une phrase complète.</p>
+                    <button class="solution-btn" onclick="toggleSolution('solution2')">Afficher la solution</button>
+                    <div id="solution2" class="solution">
+                        <h4>Solution :</h4>
+                        <pre><code class="language-python">nom = "Alice"
+age = 25
+taille = 1.65
+
+print(f"Je m'appelle {nom}, j'ai {age} ans et je mesure {taille} mètres.")</code></pre>
+                        <p><strong>Note :</strong> Nous utilisons ici les f-strings (chaînes de formatage) pour insérer les variables dans la chaîne de caractères.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="operations">
+                <h2>Opérations de base</h2>
+                <p>Python supporte les opérations mathématiques de base et la concaténation de chaînes.</p>
+                
+                <h3>Opérations mathématiques</h3>
+                <pre><code class="language-python"># Addition
+resultat = 5 + 3  # 8
+
+# Soustraction
+resultat = 10 - 4  # 6
+
+# Multiplication
+resultat = 7 * 2  # 14
+
+# Division
+resultat = 15 / 3  # 5.0 (toujours un float)
+
+# Division entière
+resultat = 15 // 2  # 7
+
+# Modulo (reste de la division)
+resultat = 15 % 4  # 3
+
+# Puissance
+resultat = 2 ** 3  # 8</code></pre>
+                
+                <h3>Concaténation de chaînes</h3>
+                <pre><code class="language-python">prenom = "Jean"
+nom = "Dupont"
+nom_complet = prenom + " " + nom
+print(nom_complet)  # Affiche "Jean Dupont"</code></pre>
+                
+                <div class="exercise">
+                    <h3>Exercice 3</h3>
+                    <p>Créez un programme qui calcule et affiche :</p>
+                    <ul>
+                        <li>Le produit de 8 et 7</li>
+                        <li>La différence entre 100 et 45</li>
+                        <li>Le résultat de 15 divisé par 4 (avec et sans reste)</li>
+                    </ul>
+                    <button class="solution-btn" onclick="toggleSolution('solution3')">Afficher la solution</button>
+                    <div id="solution3" class="solution">
+                        <h4>Solution :</h4>
+                        <pre><code class="language-python"># Produit de 8 et 7
+produit = 8 * 7
+print(f"8 * 7 = {produit}")
+
+# Différence entre 100 et 45
+difference = 100 - 45
+print(f"100 - 45 = {difference}")
+
+# Division de 15 par 4
+division = 15 / 4
+division_entiere = 15 // 4
+reste = 15 % 4
+
+print(f"15 / 4 = {division}")
+print(f"15 // 4 = {division_entiere}")
+print(f"15 % 4 = {reste}")</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="conditions">
+                <h2>Structures conditionnelles</h2>
+                <p>Les structures conditionnelles permettent d'exécuter du code seulement si certaines conditions sont remplies.</p>
+                
+                <h3>Instruction if</h3>
+                <pre><code class="language-python">age = 18
+
+if age >= 18:
+    print("Vous êtes majeur")
+else:
+    print("Vous êtes mineur")</code></pre>
+                
+                <h3>Instruction elif</h3>
+                <pre><code class="language-python">note = 14
+
+if note >= 16:
+    print("Très bien")
+elif note >= 14:
+    print("Bien")
+elif note >= 12:
+    print("Assez bien")
+else:
+    print("Insuffisant")</code></pre>
+                
+                <div class="exercise">
+                    <h3>Exercice 4</h3>
+                    <p>Écrivez un programme qui :</p>
+                    <ul>
+                        <li>Demande à l'utilisateur d'entrer un nombre</li>
+                        <li>Affiche "Positif" si le nombre est supérieur à 0</li>
+                        <li>Affiche "Négatif" si le nombre est inférieur à 0</li>
+                        <li>Affiche "Zéro" si le nombre est égal à 0</li>
+                    </ul>
+                    <div class="note">
+                        <p><strong>Rappel :</strong> Utilisez <code>input()</code> pour récupérer une saisie utilisateur et <code>int()</code> pour convertir en nombre entier.</p>
+                    </div>
+                    <button class="solution-btn" onclick="toggleSolution('solution4')">Afficher la solution</button>
+                    <div id="solution4" class="solution">
+                        <h4>Solution :</h4>
+                        <pre><code class="language-python"># Demander à l'utilisateur d'entrer un nombre
+nombre = int(input("Entrez un nombre : "))
+
+# Vérifier si le nombre est positif, négatif ou zéro
+if nombre > 0:
+    print("Positif")
+elif nombre < 0:
+    print("Négatif")
+else:
+    print("Zéro")</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="boucles">
+                <h2>Boucles</h2>
+                <p>Les boucles permettent de répéter une action plusieurs fois.</p>
+                
+                <h3>Boucle for</h3>
+                <pre><code class="language-python"># Parcourir une séquence de nombres
+for i in range(5):
+    print(i)  # Affiche 0, 1, 2, 3, 4
+
+# Parcourir une liste
+fruits = ["pomme", "banane", "orange"]
+for fruit in fruits:
+    print(fruit)</code></pre>
+                
+                <h3>Boucle while</h3>
+                <pre><code class="language-python">compteur = 0
+while compteur < 5:
+    print(compteur)
+    compteur += 1  # Incrémente le compteur de 1</code></pre>
+                
+                <div class="exercise">
+                    <h3>Exercice 5</h3>
+                    <p>Écrivez un programme qui :</p>
+                    <ul>
+                        <li>Affiche tous les nombres pairs de 0 à 20 (utilisez une boucle for)</li>
+                        <li>Calcule la somme des nombres de 1 à 100 (utilisez une boucle while)</li>
+                    </ul>
+                    <button class="solution-btn" onclick="toggleSolution('solution5')">Afficher la solution</button>
+                    <div id="solution5" class="solution">
+                        <h4>Solution :</h4>
+                        <pre><code class="language-python"># Afficher les nombres pairs de 0 à 20
+print("Nombres pairs de 0 à 20 :")
+for i in range(0, 21, 2):
+    print(i)
+
+# Calculer la somme des nombres de 1 à 100
+somme = 0
+i = 1
+while i <= 100:
+    somme += i
+    i += 1
+
+print(f"La somme des nombres de 1 à 100 est : {somme}")</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="fonctions">
+                <h2>Fonctions</h2>
+                <p>Les fonctions permettent de regrouper du code réutilisable.</p>
+                
+                <h3>Définition et appel de fonctions</h3>
+                <pre><code class="language-python"># Définition d'une fonction
+def saluer(nom):
+    print("Bonjour, " + nom)
+
+# Appel de la fonction
+saluer("Alice")</code></pre>
+                
+                <h3>Fonction avec valeur de retour</h3>
+                <pre><code class="language-python">def addition(a, b):
+    return a + b
+
+resultat = addition(5, 3)
+print(resultat)  # Affiche 8</code></pre>
+                
+                <div class="exercise">
+                    <h3>Exercice 6</h3>
+                    <p>Créez une fonction <code>calculer_surface</code> qui :</p>
+                    <ul>
+                        <li>Prend deux paramètres : longueur et largeur</li>
+                        <li>Retourne la surface (longueur * largeur)</li>
+                    </ul>
+                    <p>Testez votre fonction avec différentes valeurs.</p>
+                    <button class="solution-btn" onclick="toggleSolution('solution6')">Afficher la solution</button>
+                    <div id="solution6" class="solution">
+                        <h4>Solution :</h4>
+                        <pre><code class="language-python"># Définition de la fonction
+def calculer_surface(longueur, largeur):
+    return longueur * largeur
+
+# Test de la fonction avec différentes valeurs
+surface1 = calculer_surface(5, 3)
+surface2 = calculer_surface(10, 7)
+surface3 = calculer_surface(2.5, 4)
+
+print(f"Surface 1 : {surface1}")
+print(f"Surface 2 : {surface2}")
+print(f"Surface 3 : {surface3}")</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="listes">
+                <h2>Listes et Dictionnaires</h2>
+                <p>Les listes et dictionnaires sont des structures de données importantes en Python.</p>
+                
+                <h3>Listes</h3>
+                <pre><code class="language-python"># Création d'une liste
+nombres = [1, 2, 3, 4, 5]
+fruits = ["pomme", "banane", "orange"]
+
+# Accès aux éléments
+premier_fruit = fruits[0]  # "pomme"
+
+# Ajout d'éléments
+fruits.append("kiwi")
+
+# Suppression d'éléments
+fruits.remove("banane")
+
+# Parcours d'une liste
+for fruit in fruits:
+    print(fruit)</code></pre>
+                
+                <h3>Dictionnaires</h3>
+                <pre><code class="language-python"># Création d'un dictionnaire
+personne = {
+    "nom": "Dupont",
+    "prenom": "Jean",
+    "age": 30
+}
+
+# Accès aux valeurs
+nom = personne["nom"]
+
+# Ajout/modification de valeurs
+personne["ville"] = "Paris"
+
+# Parcours d'un dictionnaire
+for cle, valeur in personne.items():
+    print(cle + ": " + str(valeur))</code></pre>
+                
+                <div class="exercise">
+                    <h3>Exercice 7</h3>
+                    <p>Créez :</p>
+                    <ul>
+                        <li>Une liste de 5 noms de villes</li>
+                        <li>Un dictionnaire contenant vos informations (nom, prénom, âge, ville)</li>
+                    </ul>
+                    <p>Affichez le 3ème élément de votre liste et toutes les informations de votre dictionnaire.</p>
+                    <button class="solution-btn" onclick="toggleSolution('solution7')">Afficher la solution</button>
+                    <div id="solution7" class="solution">
+                        <h4>Solution :</h4>
+                        <pre><code class="language-python"># Création de la liste de villes
+villes = ["Paris", "Lyon", "Marseille", "Toulouse", "Nice"]
+
+# Création du dictionnaire d'informations
+informations = {
+    "nom": "Dupont",
+    "prenom": "Jean",
+    "age": 30,
+    "ville": "Paris"
+}
+
+# Affichage du 3ème élément de la liste (index 2)
+print(f"La troisième ville de la liste est : {villes[2]}")
+
+# Affichage des informations du dictionnaire
+print("Mes informations :")
+for cle, valeur in informations.items():
+    print(f"{cle} : {valeur}")</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="fichiers">
+                <h2>Manipulation de fichiers</h2>
+                <p>Python permet de lire et écrire facilement dans des fichiers.</p>
+                
+                <h3>Écrire dans un fichier</h3>
+                <pre><code class="language-python"># Ouverture en mode écriture (écrase le contenu existant)
+with open("mon_fichier.txt", "w") as fichier:
+    fichier.write("Bonjour, ceci est mon premier fichier!\n")
+    fichier.write("Deuxième ligne.")</code></pre>
+                
+                <h3>Lire un fichier</h3>
+                <pre><code class="language-python"># Ouverture en mode lecture
+with open("mon_fichier.txt", "r") as fichier:
+    contenu = fichier.read()
+    print(contenu)
+
+# Lire ligne par ligne
+with open("mon_fichier.txt", "r") as fichier:
+    for ligne in fichier:
+        print(ligne.strip())  # strip() enlève les sauts de ligne</code></pre>
+                
+                <div class="exercise">
+                    <h3>Exercice 8</h3>
+                    <p>Créez un programme qui :</p>
+                    <ul>
+                        <li>Crée un fichier nommé "notes.txt"</li>
+                        <li>Écrit 5 notes (nombres) dans ce fichier, une par ligne</li>
+                        <li>Relit le fichier et calcule la moyenne des notes</li>
+                    </ul>
+                    <button class="solution-btn" onclick="toggleSolution('solution8')">Afficher la solution</button>
+                    <div id="solution8" class="solution">
+                        <h4>Solution :</h4>
+                        <pre><code class="language-python"># Écrire les notes dans le fichier
+with open("notes.txt", "w") as fichier:
+    notes = [15, 12, 18, 10, 14]
+    for note in notes:
+        fichier.write(f"{note}\n")
+
+# Lire les notes et calculer la moyenne
+with open("notes.txt", "r") as fichier:
+    notes_lues = []
+    for ligne in fichier:
+        notes_lues.append(int(ligne.strip()))
+    
+    moyenne = sum(notes_lues) / len(notes_lues)
+    print(f"La moyenne des notes est : {moyenne}")</code></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Pied de page avec copyright -->
+    <footer>
+        Copyright Protected - Dr.BLORFAN
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-python.min.js"></script>
+    
+    <script>
+        // Fonction pour afficher/masquer les solutions
+        function toggleSolution(solutionId) {
+            const solution = document.getElementById(solutionId);
+            solution.classList.toggle('show');
+            
+            const button = solution.previousElementSibling;
+            if (solution.classList.contains('show')) {
+                button.textContent = 'Masquer la solution';
+            } else {
+                button.textContent = 'Afficher la solution';
+            }
+        }
+        
+        // Recolorer le code Prism après l'affichage d'une solution
+        document.querySelectorAll('.solution-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Attendre que l'animation soit terminée avant de re-colorer
+                setTimeout(() => {
+                    Prism.highlightAll();
+                }, 10);
+            });
+        });
+    </script>
+</body>
+</html>
